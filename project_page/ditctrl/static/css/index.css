@@ -1,0 +1,326 @@
+body {
+  font-family: 'Noto Sans', sans-serif;
+}
+
+
+/* 添加提示文字的动画效果 */
+.click-hint span {
+  display: inline-block;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+.video-thumbnails {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 15px; /* 增加间距 */
+  flex-wrap: nowrap;
+}
+
+.video-thumb-btn {
+  padding: 0;
+  border: 3px solid transparent; /* 增加边框宽度 */
+  background: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0 5px;
+}
+
+.video-thumb-btn img {
+  width: 80px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* 整体放大效果 */
+.video-thumb-btn:hover {
+  transform: scale(1.3); /* 整个按钮放大 */
+  z-index: 1; /* 确保放大时在其他按钮上方 */
+}
+
+/* 加强选中状态的视觉效果 */
+.video-thumb-btn.is-active {
+  border-color: rgba(50, 115, 220, 0.4);
+  border-radius: 6px;
+  box-shadow: 0 0 0 4px rgba(50, 115, 220, 0.4); /* 增加阴影宽度和不透明度 */
+  transform: scale(1.1); /* 选中时稍微放大 */
+}
+
+.teaser-video-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.video-thumbnails {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  top: -0.5em;
+}
+
+sup a {
+  color: #0366d6;  /* 链接颜色 */
+  text-decoration: none;
+}
+
+#references {
+  max-width: 800px;  /* 或其他适合的宽度 */
+  margin: 0 auto;    /* 水平居中 */
+  padding: 2rem;
+}
+
+#references h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+#references ol {
+  padding-left: 2rem;
+}
+
+#references li {
+  margin-bottom: 1rem;
+  text-align: justify;  /* 文本两端对齐 */
+}
+
+.fixed-height-figure {
+  height: 380px; /* 总高度包括图片和标题 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fixed-height-figure img {
+  height: 300px; /* 图片固定高度 */
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 1rem;
+}
+
+.figure {
+  margin-bottom: 2rem;
+}
+
+
+.footer .icon-link {
+    font-size: 25px;
+    color: #000;
+}
+
+.link-block a {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.dnerf {
+  font-variant: small-caps;
+}
+
+
+.teaser .hero-body {
+  padding-top: 0;
+  padding-bottom: 3rem;
+}
+
+.teaser {
+  font-family: 'Google Sans', sans-serif;
+}
+
+
+.publication-title {
+}
+
+.publication-banner {
+  max-height: parent;
+
+}
+
+.publication-banner video {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  object-fit: fit;
+}
+
+.publication-header .hero-body {
+}
+
+.publication-title {
+    font-family: 'Google Sans', sans-serif;
+}
+
+.publication-authors {
+    font-family: 'Google Sans', sans-serif;
+}
+
+.publication-venue {
+    color: #555;
+    width: fit-content;
+    font-weight: bold;
+}
+
+.publication-awards {
+    color: #ff3860;
+    width: fit-content;
+    font-weight: bolder;
+}
+
+.publication-authors {
+}
+
+.publication-authors a {
+   color: hsl(204, 86%, 53%) !important;
+}
+
+.publication-authors a:hover {
+    text-decoration: underline;
+}
+
+.author-block {
+  display: inline-block;
+}
+
+.publication-banner img {
+}
+
+.publication-authors {
+  /*color: #4286f4;*/
+}
+
+.publication-video {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%;
+
+    overflow: hidden;
+    border-radius: 10px !important;
+}
+
+.publication-video iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.publication-body img {
+}
+
+
+.results-carousel {
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto; /* 居中显示 */
+}
+
+.results-carousel .item {
+  width: 100%;
+  height: auto;
+  display: none;
+  margin: 0; /* 移除边距 */
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.results-carousel .item:first-child {
+  display: block;
+}
+
+.results-carousel video {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain; /* 确保视频保持比例完整显示 */
+  display: block; /* 移除可能的间隙 */
+}
+
+/* 添加响应式容器 */
+/* .container {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 15px; 
+  margin: 0 auto;
+  box-sizing: border-box;
+} */
+
+/* 确保列布局正确 */
+.columns.is-centered {
+  margin: 0;
+  padding: 0;
+}
+
+.column.is-three-fifths {
+  padding: 0.75rem;
+  width: 100%;
+  max-width: 100%;
+}
+/* .results-carousel {
+  overflow: hidden;
+}
+
+.results-carousel .item {
+  margin: 5px;
+  overflow: hidden;
+  border: none;
+  border-radius: 10px;
+  padding: 0;
+  font-size: 0;
+}
+
+.results-carousel video {
+  margin: 0;
+} */
+
+
+.interpolation-panel {
+  background: #f5f5f5;
+  border-radius: 10px;
+}
+
+.interpolation-panel .interpolation-image {
+  width: 100%;
+  border-radius: 5px;
+}
+
+.interpolation-video-column {
+}
+
+.interpolation-panel .slider {
+  margin: 0 !important;
+}
+
+.interpolation-panel .slider {
+  margin: 0 !important;
+}
+
+#interpolation-image-wrapper {
+  width: 100%;
+}
+#interpolation-image-wrapper img {
+  border-radius: 5px;
+}

@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Deformable Neural Radiance Fields creates free-viewpoint portraits (nerfies) from casually captured videos.">
+  <meta name="keywords" content="Nerfies, D-NeRF, NeRF">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DiTCtrl: Exploring Attention Control in Multi-Modal Diffusion Transformer
+    for Tuning-Free Multi-Prompt Longer Video Generation</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/video_icon.png">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+  <script src="static/js/stats.js"></script>
+
+    <!-- 添加 MathJax 支持 -->
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <!-- <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://keunhong.com">
+      <span class="icon">
+          <i class="fas fa-home"></i>
+      </span>
+      </a>
+
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More Research
+        </a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://hypernerf.github.io">
+            HyperNeRF
+          </a>
+          <a class="navbar-item" href="https://nerfies.github.io">
+            Nerfies
+          </a>
+          <a class="navbar-item" href="https://latentfusion.github.io">
+            LatentFusion
+          </a>
+          <a class="navbar-item" href="https://photoshape.github.io">
+            PhotoShape
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div> -->
+</nav>
+
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <!-- Title -->
+        <h1 class="title is-1 publication-title">
+          <strong>DiTCtrl</strong>: Exploring Attention Control in Multi-Modal Diffusion Transformer
+          for Tuning-Free Multi-Prompt Longer Video Generation</h1>
+        <!-- Conference -->
+        <div class="is-size-3 publication-title" style="margin-bottom: 1rem;">
+          CVPR 2025
+        </div>
+        <!-- Authors -->
+        <div class="is-size-4 publication-authors" style="margin-bottom: 1rem;">
+          <span class="author-block">
+            <a href="https://onevfall.github.io/personal_page/">Minghong Cai</a><sup>1†</sup>,
+          </span>
+          <span class="author-block">
+            <a href="https://vinthony.github.io/academic/">Xiaodong Cun</a><sup>2</sup>,
+          </span>
+          <span class="author-block">
+            <a href="https://xiaoyu258.github.io/">Xiaoyu Li</a><sup>3*</sup>,
+          </span>
+          <span class="author-block">
+            <a href="https://openreview.net/profile?id=~Wenze_Liu1">Wenze Liu</a><sup>1</sup>,
+          </span>
+          <span class="author-block">
+            <a href="https://zzyfd.github.io/#/">Zhaoyang Zhang</a><sup>3</sup>,
+          </span>
+          <span class="author-block">
+            <a href="https://yzhang2016.github.io/">Yong Zhang</a><sup>4</sup>,
+          </span>
+          <span class="author-block">
+            <a href="https://www.linkedin.com/in/YingShanProfile/">Ying Shan</a><sup>3</sup>,
+          </span>
+          <span class="author-block">
+            <a href="https://xyue.io/">Xiangyu Yue</a><sup>1*</sup>
+          </span>
+        </div>
+        
+        <!-- Affiliations -->
+        <div class="is-size-5 publication-authors" style="margin-bottom: 1rem;">
+          <span class="author-block"><sup>1</sup>MMLab, The Chinese University of Hong Kong,</span>
+          <span class="author-block"><sup>2</sup>GVC Lab, Great Bay University,</span>
+          <span class="author-block"><sup>3</sup>ARC Lab, Tencent PCG,</span>
+          <span class="author-block"><sup>4</sup>Tencent AI Lab</span>
+        </div>
+
+        <!-- Note -->
+        <div class="is-size-5" style="margin-bottom: 1rem;">
+          <p>†Intern at ARC Lab, Tencent PCG, *Corresponding Authors</p>
+        </div>
+
+        <!-- Links -->
+        <div class="publication-links">
+          <!-- PDF Link -->
+          <!-- <span class="link-block">
+            <a href="https://arxiv.org/pdf/2011.12948"
+               class="external-link button is-normal is-rounded is-dark">
+              <span class="icon">
+                <i class="fas fa-file-pdf"></i>
+              </span>
+              <span>Paper</span>
+            </a>
+          </span> -->
+          <!-- arXiv Link -->
+          <span class="link-block">
+            <a href="https://arxiv.org/abs/2412.18597"
+               class="external-link button is-normal is-rounded is-dark">
+              <span class="icon">
+                <i class="ai ai-arxiv"></i>
+              </span>
+              <span>arXiv</span>
+            </a>
+          </span>
+          <!-- Video Link -->
+          <!-- <span class="link-block">
+            <a href="https://www.youtube.com/watch?v=MrKrnHhk8IA"
+               class="external-link button is-normal is-rounded is-dark">
+              <span class="icon">
+                <i class="fab fa-youtube"></i>
+              </span>
+              <span>Video</span>
+            </a>
+          </span> -->
+          <!-- Code Link -->
+          <span class="link-block">
+            <a href="https://github.com/TencentARC/DiTCtrl"
+               class="external-link button is-normal is-rounded is-dark">
+              <span class="icon">
+                <i class="fab fa-github"></i>
+              </span>
+              <span>Code</span>
+            </a>
+          </span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video id="teaser" autoplay muted loop playsinline height="100%">
+        <source src="./static/videos_results/athlete.mp4"
+                type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered">
+        <span class="dnerf">Nerfies</span> turns selfie videos from your phone into
+        free-viewpoint
+        portraits.
+      </h2>
+    </div>
+  </div>
+</section> -->
+
+
+<!-- <section class="hero is-light is-small">
+  <div class="hero-body">
+    <div class="container">
+      <div id="results-carousel" class="carousel results-carousel">
+        <div class="item item-athlete">
+          <video poster="" id="athlete" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos_results/athlete.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section> -->
+
+
+
+<section class="section"></section>
+  <div class="container">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full">
+        <!-- Main Video Display -->
+        <div class="teaser-video-container" style="margin-bottom: 3rem; max-width: 1200px; margin: 0 auto;">
+          <video id="mainVideo" autoplay muted loop playsinline width="100%">
+            <source src="./static/teaser_compressed/boy.mp4" type="video/mp4">
+          </video>
+        </div>
+      <div class="video-section" style="position: relative;">
+          <!-- Click Here 提示 -->
+          <div class="click-hint" style="
+          position: absolute; 
+          left: 5%; 
+          top: 50%; 
+          transform: translateY(-50%);
+          width: auto;
+          pointer-events: none; /* 确保不会影响按钮的交互 */
+        ">
+          <span style="
+            color: #3273dc;
+            font-weight: bold;
+            font-size: 1.2rem;
+            white-space: nowrap;
+            display: inline-block;
+          ">Click here →</span>
+        </div>
+      
+        <!-- Video Thumbnails -->
+        <div class="video-thumbnails" style="
+          display: flex; 
+          justify-content: center; 
+          gap: 15px; 
+          flex-wrap: nowrap; 
+          margin-top: 2rem;
+        ">
+          <button class="video-thumb-btn" data-video="./static/teaser_compressed/boy.mp4">
+            <img src="./static/images/boy.png" alt="Boy" 
+                style="width: 80px; height: 45px; object-fit: cover; border-radius: 4px;">
+          </button>
+          <button class="video-thumb-btn" data-video="./static/teaser_compressed/rose.mp4">
+            <img src="./static/images/rose.png" alt="Rose" 
+                style="width: 80px; height: 45px; object-fit: cover; border-radius: 4px;">
+          </button>
+          <button class="video-thumb-btn" data-video="./static/teaser_compressed/athlete.mp4">
+            <img src="./static/images/athlete.png" alt="Athlete" 
+                style="width: 80px; height: 45px; object-fit: cover; border-radius: 4px;">
+          </button>
+          <button class="video-thumb-btn" data-video="./static/teaser_compressed/suv.mp4">
+            <img src="./static/images/suv.png" alt="SUV"
+                style="width: 80px; height: 45px; object-fit: cover; border-radius: 4px;">
+          </button>
+          <!-- <button class="video-thumb-btn" data-video="./static/teaser_compressed/park_view.mp4">
+            <img src="./static/images/park_view.png" alt="Park View"
+                style="width: 80px; height: 45px; object-fit: cover; border-radius: 4px;">
+          </button> -->
+          <button class="video-thumb-btn" data-video="./static/teaser_compressed/forest.mp4">
+            <img src="./static/images/forest.png" alt="Forest"
+                style="width: 80px; height: 45px; object-fit: cover; border-radius: 4px;">
+          </button>
+          <button class="video-thumb-btn" data-video="./static/teaser_compressed/pilot.mp4">
+            <img src="./static/images/pilot.png" alt="Pilot"
+                style="width: 80px; height: 45px; object-fit: cover; border-radius: 4px;">
+          </button>
+          <button class="video-thumb-btn" data-video="./static/teaser_compressed/horse.mp4">
+            <img src="./static/images/horse.png" alt="Horse"
+                style="width: 80px; height: 45px; object-fit: cover; border-radius: 4px;">
+          </button>
+          <button class="video-thumb-btn" data-video="./static/teaser_compressed/street.mp4">
+            <img src="./static/images/street.png" alt="Street"
+                style="width: 80px; height: 45px; object-fit: cover; border-radius: 4px;">
+          </button>
+          <button class="video-thumb-btn" data-video="./static/teaser_compressed/snow.mp4">
+            <img src="./static/images/snow.png" alt="Snow"
+                style="width: 80px; height: 45px; object-fit: cover; border-radius: 4px;">
+          </button>
+          <button class="video-thumb-btn" data-video="./static/teaser_compressed/dog.mp4">
+            <img src="./static/images/dog.png" alt="Dog"
+                style="width: 80px; height: 45px; object-fit: cover; border-radius: 4px;">
+          </button>
+          <button class="video-thumb-btn" data-video="./static/teaser_compressed/dark_knight.mp4">
+            <img src="./static/images/dark_knight.png" alt="Dark Knight"
+                style="width: 80px; height: 45px; object-fit: cover; border-radius: 4px;">
+          </button>
+        </div>
+      </div>
+        <!-- Caption -->
+        <h2 class="subtitle has-text-centered" style="margin-top: 2rem;">
+          Our method <strong class="has-text-primary">DiTCtrl</strong> can generate multi-prompt videos with good temporal consistency and strong prompt-following capabilities.
+          We showcase various types of transitions, including <strong class="has-text-danger">background transitions</strong>, 
+          <strong class="has-text-danger">motion transitions</strong>, <strong class="has-text-danger">identity transitions</strong>, 
+          and <strong class="has-text-danger">camera view transitions</strong>, demonstrating the versatility of our approach.
+
+          Note that first case is inspired by the scene description from concurrent training-based work
+           <strong class="has-text-primary">Presto</strong><sup>[<a href="#ref3">3</a>]</sup>.
+          Although our method is training-free, 
+          <strong class="has-text-primary">DiTCtrl</strong> also demonstrates cinematographic-style transitions in depicting the boy's riding sequence.
+        </h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 添加JavaScript代码 -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const mainVideo = document.getElementById('mainVideo');
+    const videoButtons = document.querySelectorAll('.video-thumb-btn');
+  
+    // 默认选中第一个按钮
+    videoButtons[0].classList.add('is-active');
+  
+    videoButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const videoSrc = button.dataset.video;
+        
+        // 更新视频源并播放
+        mainVideo.src = videoSrc;
+        mainVideo.load();
+        mainVideo.play();
+        
+        // 更新选中状态
+        videoButtons.forEach(btn => btn.classList.remove('is-active'));
+        button.classList.add('is-active');
+      });
+    });
+  });
+  </script>
+
+
+
+<section class="section">
+  <div class="container">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+
+          Sora-like video generation models have achieved remarkable progress with a Multi-Modal Diffusion Transformer (MM-DiT) architecture. 
+          However, the current video generation models predominantly focus on single-prompt, struggling to generate coherent scenes with multiple sequential prompts that better reflect real-world dynamic scenarios. 
+          While some pioneering works have explored multi-prompt video generation, they face significant challenges including strict training data requirements, weak prompt following, and unnatural transitions. 
+          To address these problems, we propose DiTCtrl, a training-free multi-prompt video generation method under MM-DiT architectures for the first time. 
+          Our key idea is to take the multi-prompt video generation task as temporal video editing with smooth transitions. 
+          To achieve this goal, we first analyze MM-DiT's attention mechanism, finding that the 3D full attention behaves similarly to that of the cross/self-attention blocks in the UNet-like diffusion models, enabling mask-guided precise semantic control across different prompts with attention sharing for multi-prompt video generation. 
+          Based on our careful design, the video generated by DiTCtrl achieves smooth transitions and consistent object motion given multiple sequential prompts without additional training. 
+          Besides, we also present MPVBench, a new benchmark specially designed for multi-prompt video generation to evaluate the performance of multi-prompt generation. 
+          Extensive experiments demonstrate that our method achieves state-of-the-art performance without additional training.
+        
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+
+<section class="section"> <!-- 增加顶部间距 -->
+  <div class="container">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full">
+        <h2 class="title is-3">Key Observations</h2>
+        
+        <!-- First Row: Two Attention Analysis Images -->
+        <div class="columns is-centered" style="margin-bottom: 1rem;"> <!-- 增加底部间距 -->
+          <!-- Left image -->
+          <div class="column is-half">
+            <div class="content has-text-centered">
+              <div class="figure">
+                <img src="./static/images/dit_attn_map_v4.jpg" 
+                     alt="Attention visualization"
+                     style="height: 450px; object-fit: contain;" />
+                <h4 class="subtitle has-text-centered">
+                  Figure 1. MM-DiT Attention Analysis
+                </h4>
+              </div>
+            </div>
+          </div>
+          <!-- Right image -->
+          <div class="column is-half">
+            <div class="content has-text-centered">
+              <div class="figure">
+                <img src="./static/images/dit_self_attn.jpg" 
+                     alt="Qualitative comparison"
+                     style="height: 450px; object-fit: contain;" />
+                <h4 class="subtitle has-text-centered">
+                  Figure 2. MM-DiT Text-to-Text and Video-to-Video Attention Visualization
+                </h4>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- First Description -->
+        <div class="content has-text-justified" style="margin-bottom: 1rem;"> <!-- 增加底部间距 -->
+          <p>
+
+            First, we conduct a comprehensive analysis of the attention mechanism in MM-DiT architecture. 
+            Our investigation reveals that the MM-DiT's attention mechanism exhibits remarkable similarities to the cross/self-attention blocks found in UNet-like diffusion models. 
+            Specifically, as illustrated in Fig. 1, the attention matrix in MM-DiT can be decomposed into four distinct regions: text-to-text, video-to-video, text-to-video, and video-to-text attention.
+            
+            Taking the prompt "a cat watch a black mouse" as an example, we observe that each text token demonstrates significant activation patterns when analyzing the averaged attention values across text-to-video and video-to-text regions. 
+            Furthermore, as shown in Fig. 2, our visualization of text-to-video and video-to-text attention patterns reveals that MM-DiT not only possesses functionality similar to UNet's self-attention but also demonstrates enhanced capabilities in temporal modeling.
+            
+            This indicates that the attention mechanism of MM-DiT can be easily extended to the multi-prompt video generation task, 
+            enabling mask-guided precise semantic control across different prompts with kv-sharing for multi-prompt video generation. 
+            Additionally, the attention mechanism of MM-DiT can be easily extended to the video editing task, such as word swap and video reweight.
+          </p>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section"> <!-- 增加顶部间距 -->
+  <div class="container">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-full">
+        <h2 class="title is-3"> Multi-Prompt Video Generation Pipeline</h2>
+        <!-- Pipeline Figure -->
+        <div class="content has-text-centered" style="margin-bottom: 1rem;"> <!-- 增加底部间距 -->
+          <div class="figure">
+            <img src="./static/images/framework.jpg" 
+                 alt="Method pipeline"
+                 style="width: 90%;" />
+          </div>
+        </div>
+        <!-- Second Description -->
+        <div class="content has-text-justified">
+          <p>
+            Our method tries to synthesize content-consistent and motion-consistent videos based on multi-prompts. 
+            The first video is synthesized with source text prompt \(P_{i-1}\). 
+            During the denoising process for video synthesis, we convert the full-attention into masked-guided KV-sharing strategy to query video contents from source video \(V_{i-1}\),
+            so that we can synthesize content-consistent video under the modified target prompt \(P_i\).
+            Note that initial latents are assumed to be 5 frames. The first three frames are used to generate the contents of \(P_{i-1}\), 
+            and the last three frames are used to generate contents of \(P_i\). The <span style="color: magenta;">pink</span> latent represents the overlapping frame, 
+            while the <span style="color: blue;">blue</span> and <span style="color: green;">green</span> latents are used to distinguish different prompt segments.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-full">
+        <h2 class="title is-3 has-text-centered">More Applications</h2>
+          <!-- 1. Single-prompt longer video generation -->
+          <h3 class="title is-4">1. Single-prompt longer video generation</h3>
+          <div class="content has-text-justified">
+            <p>
+              Although our design is for multi-prompt video generation task, 
+              our method can naturally work on single-prompt longer video generation by setting sequential prompts as the same.
+              This shows that our method can enhance the consistency of single prompt in long video generation.
+            </p>
+          </div>
+
+          <div class="container">
+            <div id="single-prompt-carousel" class="carousel results-carousel">
+              <div class="item container" style="max-width: 800px; margin: 0 auto;">
+                <video autoplay controls muted loop playsinline width="100%">
+                  <source src="./static/videos_more_application_compressed/suv_frames665.mp4" type="video/mp4">
+                </video>
+                <p class="has-text-centered" style="font-size: 1.4rem; margin-top: 1rem; margin-bottom: 3rem;">
+                  A white SUV drives on a steep dirt road... (665 frames)
+                </p>
+              </div>
+              
+              <div class="item container" style="max-width: 800px; margin: 0 auto;">
+                <video autoplay controls muted loop playsinline width="100%">
+                  <source src="./static/videos_more_application_compressed/fish_ocean.mp4" type="video/mp4">
+                </video>
+                <p class="has-text-centered" style="font-size: 1.4rem; margin-top: 1rem; margin-bottom: 3rem;">
+                  fish in ocean (241 frames)
+                </p>
+              </div>
+              
+              <div class="item container" style="max-width: 800px; margin: 0 auto;">
+                <video autoplay controls muted loop playsinline width="100%">
+                  <source src="./static/videos_more_application_compressed/hot_air.mp4" type="video/mp4">
+                </video>
+                <p class="has-text-centered" style="font-size: 1.4rem; margin-top: 1rem; margin-bottom: 3rem;">
+                  hot air balloon (241 frames)
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Video Editing -- Word Swap -->
+          <h3 class="title is-4">2. Video Editing -- Word Swap</h3>
+          <div class="content has-text-justified">
+            <p>
+              Removing our latent blending strategy of our approach DiTCtrl,
+              we can achieve the video editing performance of Word Swap<sup>[<a href="#ref1">1</a>][<a href="#ref2">2</a>]</sup>.
+              Specifically, we just use masked-guided KV-sharing strategy to share keys and values from source prompt \(P_{source}\) branch,
+              so that we can synthesize a new video to preserve the original composition 
+              while also addressing the content of the new prompt \(P_{target}\) .
+            </p>
+          </div>
+
+          <div class="container">
+            <div id="word-swap-carousel" class="carousel results-carousel">
+              <div class="item container" style="margin-bottom: 2rem;">
+                <video autoplay muted loop playsinline width="100%">
+                  <source src="./static/videos_more_application_compressed/word_swap_1.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="item container" style="margin-bottom: 2rem;">
+                <video autoplay muted loop playsinline width="100%">
+                  <source src="./static/videos_more_application_compressed/word_swap_2.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="item container" style="margin-bottom: 2rem;">
+                <video autoplay muted loop playsinline width="100%">
+                  <source src="./static/videos_more_application_compressed/word_swap_3.mp4" type="video/mp4">
+                </video>
+              </div>
+              <!-- <div class="item container" style="margin-bottom: 2rem;">
+                <video autoplay muted loop playsinline width="100%">
+                  <source src="./static/videos_more_application_compressed/word_swap_4.mp4" type="video/mp4">
+                </video>
+              </div> -->
+            </div>
+          </div>
+
+          <!-- 3. Video Editing -- Reweight -->
+          <h3 class="title is-4"  style="margin-top: 2rem;">3. Video Editing -- Reweight</h3>
+          <div class="content has-text-justified">
+            <p>
+              Similar to prompt-to-prompt<sup>[<a href="#ref1">1</a>]</sup>, 
+              through reweighting the specific columns and rows corresponding to specified token (e.g. "pink" and "snowy") 
+              in the MM-DiT's Text-Video attention and Video-Text attention, 
+              we can also achieve the video editing performance of reweight.
+            </p>
+          </div>
+
+          <div class="container">
+            <div id="reweight-carousel" class="carousel results-carousel">
+              <div class="item container" style="margin-bottom: 1rem;">
+                <video autoplay muted loop playsinline width="100%">
+                  <source src="./static/videos_more_application_compressed/video_reweight_1.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="item container" style="margin-bottom: 1rem;">
+                <video autoplay muted loop playsinline width="100%">
+                  <source src="./static/videos_more_application_compressed/video_reweight_2.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-three-fifths">
+        <h1 class="subtitle has-text-centered is-3 has-text-weight-semibold">
+          Method Comparison
+          </h1>
+          <div class="container">
+            <div id="results-carousel" class="carousel results-carousel">
+              <div class="item container" style="margin-bottom: 2rem;">
+                <video autoplay controls muted loop playsinline width="100%">
+                  <source src="./static/videos_comparison_compressed/suv.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="item container" style="margin-bottom: 2rem;">
+                <video autoplay controls muted loop playsinline width="100%">
+                  <source src="./static/videos_comparison_compressed/athlete.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="item container" style="margin-bottom: 2rem;">
+                <video autoplay controls muted loop playsinline width="100%">
+                  <source src="./static/videos_comparison_compressed/horse.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="item container" style="margin-bottom: 2rem;">
+                <video autoplay controls muted loop playsinline width="100%">
+                  <source src="./static/videos_comparison_compressed/park.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="item container" style="margin-bottom: 2rem;">
+                <video autoplay controls muted loop playsinline width="100%">
+                  <source src="./static/videos_comparison_compressed/dark_knight.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="item container" style="margin-bottom: 2rem;">
+                <video autoplay controls muted loop playsinline width="100%">
+                  <source src="./static/videos_comparison_compressed/pilot.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="item container" style="margin-bottom: 2rem;">
+                <video autoplay controls muted loop playsinline width="100%">
+                  <source src="./static/videos_comparison_compressed/street.mp4" type="video/mp4">
+                </video>
+              </div>
+          </div>
+        </div>
+    </div>
+  <!-- </div>
+    <div class="columns is-centered">
+      <div class="column is-half">
+        <ol class="subtitle has-text-centered">
+          <li>
+            We showcase various types of transitions, including <strong class="has-text-danger">background transitions</strong>, 
+            <strong class="has-text-danger">motion transitions</strong>, <strong class="has-text-danger">identity transitions</strong>, and <strong class="has-text-danger">camera view transitions</strong>, demonstrating the versatility of our approach.
+            Our method can generate multi-prompt videos with good temporal consistency and strong prompt-following capabilities.
+          </li>
+          <li>
+            The generated videos demonstrate enhanced <strong class="has-text-danger">realism</strong> and <strong class="has-text-danger">cinema-like</strong> quality. Unlike traditional single-prompt video 
+            generation methods that simply extend video clips, our multi-prompt approach offers more meaningful results by better 
+            aligning with real-world scenarios.
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div> -->
+</section>
+
+<!-- 在页面底部添加引用部分 -->
+<section id="references">
+  <h2 class="title is-5 has-text-centered">References</h2>
+  <ol>
+    <li id="ref1">
+      <em>Prompt-to-Prompt Image Editing with Cross Attention Control</em>.
+      Amir Hertz, Ron Mokady, Jay Tenenbaum, Kfir Aberman, Yael Pritch, and Daniel Cohen-Or. 
+      https://arxiv.org/abs/2208.01626
+    </li>
+    <li id="ref2">
+      <em>MasaCtrl: Tuning-Free Mutual Self-Attention Control for Consistent Image Synthesis and Editing</em>.
+      Mingdeng Cao, Xintao Wang, Zhongang Qi, Ying Shan, Xiaohu Qie, Yinqiang Zheng. 
+      https://arxiv.org/abs/2304.08465
+    </li>
+    <li id="ref3">
+      <em>Long Video Diffusion Generation with Segmented Cross-Attention and Content-Rich Video Data Curation</em>.
+      Xin Yan, Yuxuan Cai, Qiuyue Wang, Yuan Zhou, Wenhao Huang, Huan Yang.
+      https://arxiv.org/abs/2412.01316
+    </li>
+  </ol>
+</section>
+
+<!-- References section -->
+<!-- <section class="section">
+  <div class="container">
+    <div class="columns">
+      <div class="column is-full">
+        <h2 class="title is-5">References</h2>
+        <ol>
+          <li id="ref1">
+            <em>Prompt-to-Prompt Image Editing with Cross Attention Control</em>.
+            Amir Hertz, Ron Mokady, Jay Tenenbaum, Kfir Aberman, Yael Pritch, and Daniel Cohen-Or. 
+          </li>
+          <li id="ref2">
+            <em>MasaCtrl: Tuning-Free Mutual Self-Attention Control for Consistent Image Synthesis and Editing</em>.
+            Mingdeng Cao, Xintao Wang, Zhongang Qi, Ying Shan, Xiaohu Qie, Yinqiang Zheng. 
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+
+
+<section class="section" id="BibTeX">
+  <div class="container content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{cai2024ditctrl,
+      title     = {DiTCtrl: Exploring Attention Control in Multi-Modal Diffusion Transformer for Tuning-Free Multi-Prompt Longer Video Generation},
+      author    = {Cai, Minghong and Cun, Xiaodong and Li, Xiaoyu and Liu, Wenze and Zhang, Zhaoyang and Zhang, Yong and Shan, Ying and Yue, Xiangyu},
+      journal   = {arXiv:2412.18597},
+      year      = {2024},
+    }</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            Project page template is borrowed from <a href="https://nerfies.github.io/">Nerfies</a>.
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

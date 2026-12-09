@@ -1,0 +1,822 @@
+<!DOCTYPE html><html lang="en" class="MinghongCai"><head>
+    
+    
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Minghong Cai">
+    <meta name="author" content="Minghong Cai">
+    <meta name="keywords" content="Minghong Cai,ComputerVision,Machine,Learning">
+
+    <script type="text/javascript" async="" src="js/analytics.js"></script>
+    <script async="" src="js/analytics.js"></script>
+    <!-- <script src="./9JZkBilUSmGpH8F5SvwGOfpXbTA.js"></script> -->
+    <script src="js_1"></script>
+    <link href="images/favicon.png" rel="icon">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/academicons.min.css">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-02L3BXBHCW"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-02L3BXBHCW');
+    </script>
+    
+
+
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="css_1" rel="stylesheet">
+
+
+    <link href="css/fontawesome.css" rel="stylesheet">
+    <link href="css/solid.css" rel="stylesheet">
+    <!-- <link href="./brands.css" rel="stylesheet"> -->
+
+    <!-- <link href="./academicons.min.css" rel="stylesheet"> -->
+
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/font.css" rel="stylesheet">
+    <title>Minghong Cai @ MMLab, CUHK</title>
+<style>
+    .tooltip {
+        position: relative;
+        display: inline-block;
+        border-bottom: 1px dotted rgb(218, 174, 248);
+    }
+    
+    .tooltip .tooltiptext {
+        visibility: hidden;
+        width: 120px;
+        background-color: rgb(218, 174, 248);
+        color: #fff;
+        text-align: center;
+        border-radius: 6px;
+        padding: 5px 0;
+        
+        /* 定位 */
+        position: absolute;
+        z-index: 1;
+        top: 105%;
+    }
+    
+    .tooltip:hover .tooltiptext {
+        visibility: visible;
+    }
+    .award-year {
+        float: right;
+        margin-left: 10px; /* 可根据需要调整间距 */
+    }
+</style></head>
+
+<body data-gr-c-s-loaded="true">
+    <div class="container-fluid">
+        <nav class="navbar navbar-expand-sm navbar-dark fixed-top">
+
+            <div class="container-fluid">
+                <a class="navbar-brand" href="https://onevfall.github.io/personal_page/">
+                    <serif>Minghong Cai</serif>
+                </a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarToggler" aria-controls="navbarToggler" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarToggler">
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item">
+                            <a class="nav-item nav-link" href="https://onevfall.github.io/personal_page/#home">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-item nav-link" href="https://onevfall.github.io/personal_page/#bio">Biography</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-item nav-link" href="https://onevfall.github.io/personal_page/#pub">Publications</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-item nav-link" href="https://onevfall.github.io/personal_page/#services">Education</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="https://onevfall.github.io/personal_page/" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Links
+                            </a>
+                            
+                            <div class="dropdown-menu dropdown-menu-right dropdown-menu-xl-left" aria-labelledby="navbarDropdownMenuLink">
+                                <a class="dropdown-item" href="https://onevfall.github.io/personal_page/#bio">Biography</a>
+                                <a class="dropdown-item" href="https://onevfall.github.io/personal_page/#pub">Publications</a>
+                                <a class="dropdown-item" href="https://onevfall.github.io/personal_page/#services">Education</a>
+                                <a class="dropdown-item" href="https://onevfall.github.io/personal_page/#awards">Misc</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="sec-wrapper home-wrapper" id="home" style="background-color: white;">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+                    <div class="col-sm-auto col-wrapper">
+                        <img src="images/cai_minghong.jpg" class="circle-img" style="width: 200px;" alt="Minghong Cai">
+                    </div>
+                    <div class="col-sm col-wrapper">
+                        <div class="description">
+                            <h1 class="name">Minghong Cai</h1>
+                            <div>Ph.D. student at MMLab, The Chinese University of Hong Kong</div>
+                            <div>Email: minghongcai [at] link.cuhk.edu.hk / onevfall [at] gmail.com</div>
+                            <div>
+                                
+                                <a href="https://scholar.google.com/citations?user=rxFf_7gAAAAJ&hl=en" class="ai ai-google-scholar"></a>
+                                <a href="https://x.com/minghong_cai" class="fab fa-twitter"></a>
+                                <a href="https://www.linkedin.com/in/minghong-cai-425bb4274/" class="fab fa-linkedin"></a>
+                                <a href="https://github.com/onevfall" class="fab fa-github"></a>
+                                <!-- <br> -->
+<!--                                <a href="./Yifan_Jiang_CV.pdf">[CV]</a>-->
+<!--                                <a href="./RS.pdf">[Research Statement]</a>-->
+                                <!-- <a href="./Yifan_Jiang_CV.pdf">[CV]</a>
+                                <a href="./Research_Statement.pdf">[Research Statement]</a>
+                                <a href="https://github.com/yifanjiang19">[Github]</a>
+                                <a href="https://scholar.google.com/citations?user=PMeFEOIAAAAJ&hl=en" >[Google Scholar]</a>
+                                <a href="https://twitter.com/YifanJiang17">[Twitter]</a> -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="col-sm-12 col-lg col-wrapper">
+                        <div class="interests">
+                            <h2 class="section-title">Research Interests</h2>
+                            <ul>
+                                <li>Generative Models</li>
+                                <li>Computational Photography</li>
+                                <li>3D Vision</li>
+                            </ul>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+        <div class="sec-wrapper bio-wrapper" id="bio">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col col-wrapper">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col col-wrapper" style="font-size:12pt">
+                        <div class="col col-wrapper">
+                            <div class="section-title">Biography</div>
+                        </div>
+                        <p>
+                            Hi, I'm Minghong Cai (蔡明宏). I am a second-year Ph.D. student at <a href="https://mmlab.ie.cuhk.edu.hk/">CUHK MMLab</a>, advised by <a href="https://xyue.io/">Prof. Xiangyu Yue</a> and <a href="http://dahua.site/">Prof. Dahua Lin</a>. Before that, I got my B.E. degree at Tongji University in 2024.
+                            My research focuses on building scalable and interactive multimodal generative models, with particular interests in unified multimodal generation, controllable long-form video modeling, and Physical AI. Please do not hesitate to contact me if you are interested in any of my research.
+                        </p>
+                        <!-- <p id="research-interests">I am currently studying and have previously worked on these topics:
+                        <ul style="margin-top: -10px;">
+                            <li><b>Computational Phtography:</b> Image/Video Editing and Manipulation, 3D Reconstruction</li>
+                            <li><b>Machine Vision Generalization:</b> Domain Adaptation, Parameter-Efficient Fine-Tuning</li>
+                        </ul></p> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sec-wrapper pub-wrapper" id="pub">
+            <div class="container-fluid" id="main-pub-container">
+                <div class="row">
+                    <div class="col col-wrapper">
+                        <div class="section-title" id="selected_publication">Selected Publications</div>
+                    </div>
+                </div>
+                <h5 class="subtitle" id="all-publications">
+                    (
+                    <a id="publication-by-selected" href="javascript:;" ,="" onclick="publicationBySelected();" class="activated">show selected</a> /
+                    <a id="publication-by-date" href="javascript:;" ,="" onclick="publicationByDate();" class="">show
+                        all by date</a> 
+                        <!-- / -->
+                    <!-- <a id="publication-by-topic" href="javascript:;" ,="" onclick="publicationByTopic();" class="">show
+                        all by topic</a> -->
+                    )
+                </h5>
+
+                
+
+                <div id="main-pub-card-container" class="">
+
+                    <div class="pub-card" data-topic="Image-Synthesis-and-Processing" data-year="2026" data-selected="true" data-arxiv="2511.18780">
+                        <div class="row align-items-center section-item">
+                            <div class="col-xs-12 col-md-3 col-lg-4 col-wrapper">
+                                <div class="figure">
+                                    <div style="overflow: hidden;">
+                                        <img src="images/concept_guard.png" class="pub-image">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-9 col-lg-8 col-wrapper">
+                                <div class="title">
+                                    <a>
+                                        ConceptGuard: Proactive Safety in Text-and-Image-to-Video Generation through Multimodal Risk Detection
+                                    </a>
+                                </div>
+                                <div class="authors">
+                                    Ruize Ma<sup>*</sup>, <me>Minghong Cai<sup>*</sup></me>, Yilei Jiang<sup>*</sup>, Jiaming Han, Yi Feng, Yingshui Tan, Xiaoyong Zhu, Bo Zheng, Xiangyu Yue
+                                </div>
+                                <div><a id="conference">EMNLP 2026 Main</a></div>
+                                <a href="https://arxiv.org/abs/2511.18780">[Paper]</a>
+                                <a href="https://github.com/Ruize-Ma/ConceptGuard">[Code]</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pub-card" data-topic="Others" data-year="2026" data-selected="false" data-arxiv="2608.13552">
+                        <div class="row align-items-center section-item">
+                            <div class="col-xs-12 col-md-3 col-lg-4 col-wrapper">
+                                <div class="figure">
+                                    <div style="overflow: hidden;">
+                                        <img src="images/playworld_teaser.png" class="pub-image paper-teaser" alt="PlayWorld overview teaser">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-9 col-lg-8 col-wrapper">
+                                <div class="title">
+                                    <a>
+                                        PlayWorld: Benchmarking World Models with Agent Players over Long-Horizon Objectives
+                                    </a>
+                                </div>
+                                <div class="authors">
+                                    Kaixin Ding, Xi Chen, <me>Minghong Cai</me>, Zhiyuan Xu, Yiyang Wang, Yuxiang Lu, Junyi Li, Shuyang Chen, Yuan Gao, Xin Tao, Pengfei Wan, Hengshuang Zhao
+                                </div>
+                                <div><a id="conference">arXiv 2026</a></div>
+                                <a href="https://arxiv.org/pdf/2608.13552">[Paper]</a>
+                                <a href="https://kxding.github.io/project/PlayWorld/">[Project Page]</a>
+                                <a href="https://github.com/kxding/PlayWorld">[Code]</a>
+                                <a href="https://huggingface.co/datasets/jocelynd/playworld-bench">[Dataset]</a>
+                                <a href="https://huggingface.co/spaces/jocelynd/PlayWorld-Leaderboard">[Leaderboard]</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pub-card" data-topic="Others" data-year="2026" data-selected="false" data-arxiv="2606.06155">
+                        <div class="row align-items-center section-item">
+                            <div class="col-xs-12 col-md-3 col-lg-4 col-wrapper">
+                                <div class="figure">
+                                    <div style="overflow: hidden;">
+                                        <img src="images/affordancevla_teaser.png" class="pub-image paper-teaser" alt="AffordanceVLA Figure 1 teaser">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-9 col-lg-8 col-wrapper">
+                                <div class="title">
+                                    <a>
+                                        AffordanceVLA: A Vision-Language-Action Model Empowering Action Generation through Affordance-Aware Understanding
+                                    </a>
+                                </div>
+                                <div class="authors">
+                                    Qize Yu, Jiadi You, Yuran Wang, Jiaqi Liang, Bowen Ping, Yang Tian, Yue Chen, <me>Minghong Cai</me>, Zeying Gong, Ruihai Wu, Yinchuan Li, Junwei Liang, Yingcong Chen
+                                </div>
+                                <div><a id="conference">arXiv 2026</a></div>
+                                <div style="margin: 4px 0;">Affordance-aware vision-language-action modeling for robot manipulation.</div>
+                                <a href="https://arxiv.org/abs/2606.06155">[Paper]</a>
+                                <a href="https://skywalker-yqz.github.io/AffordanceVLA/">[Project Page]</a>
+                                <a href="https://github.com/Skywalker-yqz/AffordanceVLA">[Code]</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pub-card" data-topic="Others" data-year="2026" data-selected="false" data-arxiv="2606.02482">
+                        <div class="row align-items-center section-item">
+                            <div class="col-xs-12 col-md-3 col-lg-4 col-wrapper">
+                                <div class="figure">
+                                    <div style="overflow: hidden;">
+                                        <img src="images/xstream_teaser.png" class="pub-image paper-teaser" alt="X-Stream Figure 1 teaser">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-9 col-lg-8 col-wrapper">
+                                <div class="title">
+                                    <a>
+                                        X-Stream: Exploring MLLMs as Multiplexers for Multi-Stream Understanding
+                                    </a>
+                                </div>
+                                <div class="authors">
+                                    Peiwen Sun, Xudong Lu, Huadai Liu, Yang Bo, Dongming Wu, Huankang Guan, <me>Minghong Cai</me>, Jinpeng Chen, Xintong Guo, Shuhan Li, Fang Liu, Rui Liu, Xiangyu Yue
+                                </div>
+                                <div><a id="conference" style="color:#4753ff; font-weight: bold;">ECCV 2026</a></div>
+                                <a href="https://arxiv.org/abs/2606.02482">[Paper]</a>
+                                <a href="https://peiwensun2000.github.io/xstream/">[Project Page]</a>
+                                <a href="https://github.com/PeiwenSun2000/X-Stream">[Code]</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pub-card" data-topic="Image-Synthesis-and-Processing" data-year="2025" data-selected="true" data-arxiv="2510.08555">
+                        <div class="row align-items-center section-item">
+                            <!-- <div class="col-xs-12 col-md-3 col-lg-4 col-wrapper">
+                                <div class="figure">
+                                    <div style="overflow: hidden;">
+                                        <img src="images/ditctrl.gif" class="pub-image">
+                                    </div>
+                                </div>
+                            </div> -->
+                            <div class="col-xs-12 col-md-3 col-lg-4 col-wrapper">
+                                <div class="figure">
+                                    <div style="overflow: hidden;">
+                                    <video class="pub-image" autoplay loop muted playsinline>
+                                        <source src="images/videocanvas.mp4" type="video/mp4">
+                                    </video>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-9 col-lg-8 col-wrapper">
+                                <div class="title">
+                                    <a>
+                                        VideoCanvas: Unified Video Completion from Arbitrary Spatiotemporal Patches via In-Context Conditioning
+                                    </a>
+                                </div>
+                                <div class="authors">
+                                    <me>Minghong Cai</me>,
+                                    Qiulin Wang, Zongli Ye, Wenze Liu, Quande Liu, Weicai Ye, Xintao Wang, Pengfei Wan, Kun Gai, Xiangyu Yue
+                                </div>
+                                <div><a id="conference" style="color:#4753ff; font-weight: bold;">CVPR 2026 Findings</a></div>
+                                <a href="https://arxiv.org/abs/2510.08555">[Paper]</a>
+                                <a href="https://onevfall.github.io/project_page/videocanvas/">[Project Page]</a>
+                                <a href="https://github.com/KwaiVGI/VideoCanvas">[Code]</a>
+                                <a href="https://github.com/KwaiVGI/VideoCanvas" style="display: inline-flex; align-items: center; text-decoration: none; vertical-align: middle;">
+                                    <img src="https://img.shields.io/github/stars/KwaiVGI/VideoCanvas?style=social" alt="GitHub stars" id="github-stars">
+                                </a>
+                            </div>
+                        </div>
+                    </div> 
+
+                    <div class="pub-card" data-topic="Image-Synthesis-and-Processing" data-year="2025" data-selected="false" data-paper-title="FairGen: Enhancing Fairness in Text-to-Image Diffusion Models via Self-Discovering Latent Directions">
+                        <div class="row align-items-center section-item">
+                            <div class="col-xs-12 col-md-3 col-lg-4 col-wrapper">
+                                <div class="figure">
+                                    <div style="overflow: hidden;">
+                                        <img src="images/fairgen.png" class="pub-image">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-9 col-lg-8 col-wrapper">
+                                <div class="title">
+                                    <a>
+                                        FairGen: Enhancing Fairness in Text-to-Image Diffusion Models via Self-Discovering Latent Directions
+                                    </a>
+                                </div>
+                                <div class="authors">
+                                    Yilei Jiang, Wei-Hong Li, Yiyuan Zhang, <me>Minghong Cai</me>, Xiangyu Yue
+                                </div>
+                                <div><a id="conference" style="color:#4753ff; font-weight: bold;">ICCV 2025</a></div>
+                                <a href="https://openaccess.thecvf.com/content/ICCV2025/papers/Jiang_FairGen_Enhancing_Fairness_in_Text-to-Image_Diffusion_Models_via_Self-Discovering_Latent_ICCV_2025_paper.pdf">[Paper]</a>
+                                <a href="https://github.com/leigest519/FairGen">[Code]</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pub-card" data-topic="Image-Synthesis-and-Processing" data-year="2024" data-selected="true" data-arxiv="2412.18597">
+                        <div class="row align-items-center section-item">
+                            <div class="col-xs-12 col-md-3 col-lg-4 col-wrapper">
+                                <div class="figure">
+                                    <div style="overflow: hidden;">
+                                        <img src="images/ditctrl.gif" class="pub-image">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-9 col-lg-8 col-wrapper">
+                                <div class="title">
+                                    <a>
+                                        DiTCtrl: Exploring Attention Control in Multi-Modal Diffusion Transformer for Tuning-Free Multi-Prompt Longer Video Generation
+                                    </a>
+                                </div>
+                                <div class="authors">
+                                    <me>Minghong Cai</me>,
+                                    Xiaodong Cun, Xiaoyu Li, Wenze Liu, Zhaoyang Zhang, Yong Zhang, Ying Shan, Xiangyu Yue 
+                                </div>
+                                <div><a id="conference">CVPR 2025</a></div>
+                                <a href="https://arxiv.org/abs/2412.18597">[Paper]</a>
+                                <a href="https://onevfall.github.io/project_page/ditctrl/">[Project Page]</a>
+                                <a href="https://github.com/TencentARC/DiTCtrl">[Code]</a>
+                                <!-- GitHub Stars -->
+                                <a href="https://github.com/TencentARC/DiTCtrl" style="display: inline-flex; align-items: center; text-decoration: none; vertical-align: middle;">
+                                    <img src="https://img.shields.io/github/stars/TencentARC/DiTCtrl?style=social" alt="GitHub stars" id="github-stars">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pub-card" data-topic="Others" data-year="2024" data-selected="false" data-arxiv="2409.18973">
+                        <div class="row align-items-center section-item">
+                            <div class="col-xs-12 col-md-3 col-lg-4 col-wrapper">
+                                <div class="figure">
+                                    <div style="overflow: hidden; background: #fff; min-height:120px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-md-9 col-lg-8 col-wrapper">
+                                <div class="title">
+                                    <a>
+                                        EEG-EMG FAConformer: Frequency Aware Conv-Transformer for the fusion of EEG and EMG
+                                    </a>
+                                </div>
+                                <div class="authors">
+                                    ZhengXiao He<sup>*</sup>, <me>Minghong Cai<sup>*</sup></me>, Letian Li, Siyuan Tian, Ren-Jie Dai
+                                </div>
+                                <div><a id="conference" style="color:#4753ff; font-weight: bold;">BIBM 2024</a></div>
+                                <a href="https://arxiv.org/abs/2409.18973">[Paper]</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div id="click-full-pub" style="font-size:16px; margin-left:20px; font-style:italic">
+            <p>
+                Click to show <a href="#research-interests" ,="" onclick="publicationByDate();" class="">[Full Publications]</a>
+            </p>
+        </div>
+        <div id="click-selected-pub" style="font-size:16px; margin-left:20px; font-style:italic">
+            <p>
+                Click to show <a href="#research-interests" ,="" onclick="publicationBySelected();" class="">[Selected Publications]</a>
+            </p>
+        </div>
+        <br>
+        <br>
+        <!-- <div class="sec-wrapper exp-wrapper" id="exp">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col col-wrapper">
+                        <div class="section-title">More About Me</div>
+                    </div>
+                    <div class="col-sm-9 col-lg-12 col-wrapper" style="font-size:12pt; font-style:italic">
+                        <li>I like cocktail and sometimes I will mix drinks at home, though I am still a beginner :). </li>
+                        <li>I also enjoy piano, both classical and popular music. Playing the piano is my <a style="text-decoration:line-through">daily</a> weekly routine.</li>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+        <div class="sec-wrapper exp-wrapper" id="education">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col col-wrapper">
+                        <div class="section-title">Education</div>
+                    </div>
+                    <div class="col-sm-9 col-lg-12 col-wrapper" style="font-size:12pt">
+                        <li>
+                            <b>Ph.D. in Information Engineering, The Chinese University of Hong Kong</b>,
+                            <span class="award-year">Aug. 2024 - present</span><br />
+                            <!-- <div style="margin-left: 30px;">Advisor: Prof. Xiangyu Yue</div> -->
+                        </li>
+                        <li>
+                            <b>B.Eng. in Software Engineering, Tongji University</b>,
+                            <span class="award-year">Sep. 2020 - Jul. 2024</span><br />
+                        </li>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sec-wrapper exp-wrapper" id="services">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col col-wrapper">
+                        <div class="section-title">Services</div>
+                    </div>
+                    <div class="col-sm-9 col-lg-12 col-wrapper" style="font-size:12pt">
+                        <li>
+                            Conference Reviewer for CVPR (2024, 2025, 2026), ICLR (2026), NeurIPS (2026), SIGGRAPH Asia (2025, 2026), AAAI (2025)
+                        </li>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sec-wrapper exp-wrapper" id="awards">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col col-wrapper">
+                        <div class="section-title">Selected Awards</div>
+                    </div>
+                    <div class="col-sm-9 col-lg-12 col-wrapper" style="font-size:12pt">
+                        <li><a href="https://pckkscacuhk.com/index.html">Professor Charles K. Kao Student Creativity Awards (PCKKSCA)</a><span class="award-year">2025</span></li>
+                        <li><a href="https://cerg1.ugc.edu.hk/hkpfs/index.html">Hong Kong PhD Fellowship Scheme (HKPFS)</a> <span class="award-year">2024</span></li>
+                        <li>CUHK Vice-Chancellor HKPFS Scholarship<span class="award-year">2024</span></li>
+                        <li>National Scholarship (Top 2%)<span class="award-year">2021/2022/2023</span></li>
+                        <li>Valedictorian of the School of Software Engineering Class 2020, Tongji University<span class="award-year">2024</span></li>
+                        <li>Outstanding Bachelor's Degree Graduate of Shanghai<span class="award-year">2024</span></li>
+                        <li>Outstanding Graduate of Tongji University<span class="award-year">2024</span></li>
+                        <li>Outstanding Graduate Thesis Award of Tongji University<span class="award-year">2024</span></li>
+                        <li>Outstanding Students of Tongji University<span class="award-year">2022, 2023</span></li>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <br>
+        <br>
+        
+        <!-- <div style="text-align:right; color:gray">
+            The website template was borrowed from <a href="https://pingchuan.ma/">[1]</a>, <a href="https://jiayuanm.com/">[2]</a>, and <a href="https://yifanjiang.net/">[3]</a>. Many thanks!
+        </div> -->
+
+        
+
+    </div>
+
+
+    <script src="js/jquery-3.3.1.slim.min.js"></script>
+    <script src="js/tether.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <!-- jQuery first, then Tether, then Bootstrap JS. -->
+    <script type="text/javascript">
+
+        $.fn.isInViewport = function () {
+            var elementTop = $(this).offset().top;
+            var elementBottom = elementTop + $(this).outerHeight();
+            var viewportTop = $(window).scrollTop();
+            var viewportBottom = viewportTop + $(window).height();
+            return elementBottom > viewportTop && elementTop < viewportBottom;
+        };
+
+        var allPublications = null;
+
+        function publicationBySelected() {
+            var a = $("#publication-by-selected")
+            var b = $("#selected_publication");
+            b.text("Selected Publications");
+            $("#main-pub-container .subtitle a").removeClass("activated");
+            $("#main-pub-container .subtitle-aux a").removeClass("activated");
+            a.addClass("activated");
+            $("#main-pub-card-container").html("");
+            // document.getElementById('main-pub-card-container').innerHTML = "";
+            for (var pubId = 0; pubId < allPublications.length; pubId++) {
+                var pub = $(allPublications[pubId]).clone();
+                if (pub.data("selected") == true) {
+                    $("#main-pub-card-container").append(pub);
+                }
+            }
+            var c = $("#click-selected-pub");
+            var d = $("#click-full-pub");
+            c.hide();
+            d.show();
+        }
+
+        function publicationByDate() {
+            var a = $("#publication-by-date");
+
+            var b = $("#selected_publication");
+            b.text("Full Publications");
+
+            $("#main-pub-container .subtitle a").removeClass("activated");
+            $("#main-pub-container .subtitle-aux a").removeClass("activated");
+            a.addClass("activated");
+
+            $("#main-pub-card-container").html("");
+            for (var pubId = 0; pubId < allPublications.length; pubId++) {
+                if (pubId == 0 || $(allPublications[pubId - 1]).data("year") != $(allPublications[pubId]).data("year")) {
+                    var year = $(allPublications[pubId]).data("year");
+                    $("#main-pub-card-container").append($("<h5 style='margin-top:10px' id='year-" + year.toString() + "'>" + year.toString() + "</h5>"));
+                }
+                var pub = $(allPublications[pubId]).clone();
+                // if (pub.data("selected") == true) {
+                //     pub.css({
+                //         background: "#FFFFD0",
+                //     });
+                // }
+                $("#main-pub-card-container").append(pub);
+            }
+            var c = $("#click-selected-pub");
+            var d = $("#click-full-pub");
+            c.show();
+            d.hide();
+        }
+
+        function publicationByTopicInner() {
+            var a = $("#publication-by-topic")
+            if (a.hasClass("activated")) {
+                return;
+            }
+            $("#main-pub-container .subtitle a").removeClass("activated");
+            a.addClass("activated");
+
+            $("#main-pub-card-container").html("");
+            for (var topicId in allTopics) {
+                var topic = allTopics[topicId].name;
+                var topicTitle = allTopics[topicId].title;
+                // var topicTitle = topic.split("-").map(function (a) { return a[0].toUpperCase() + a.substr(1).toLowerCase(); }).join(" ");
+
+                if (topicId == 0) {
+                    $("#main-pub-card-container").append($("<div style='margin-top: 30px; font-size: 22px; font-weight: bold'>" + "</div>"));
+                    $("#main-pub-card-container").append($("<h5" + " id='topic-" + topic + "'>" + "</h5>"));
+                    $("#main-pub-card-container").append($("<h4>" + topicTitle + "</h4>"));
+                }
+                else {
+                    $("#main-pub-card-container").append($("<div style='margin-top: 70px; font-size: 22px; font-weight: bold'>" + "</div>"));
+                    $("#main-pub-card-container").append($("<h5" + " id='topic-" + topic + "'>" + "</h5>"));
+                    $("#main-pub-card-container").append($("<h4>" + topicTitle + "</h4>"));
+                }
+                for (var pubId = 0; pubId < allPublications.length; pubId++) {
+                    var pub = $(allPublications[pubId]).clone();
+                    // if (pub.data("selected") == true) {
+                    //     pub.css({
+                    //         background: "#FFFFD0",
+                    //     });
+                    // }
+                    if (pub.data("topic").indexOf(topic) != -1) {
+                        $("#main-pub-card-container").append(pub);
+                    }
+                }
+            }
+            
+        }
+
+        function publicationByTopicSpecificInner(a) {
+            if ($(a).hasClass("activated")) {
+                return false;
+            }
+
+            $("#main-pub-container .subtitle-aux a").removeClass("activated");
+            $(a).addClass("activated");
+        }
+
+        function publicationByTopic() {
+            publicationByTopicInner();
+            var b = $("#selected_publication");
+            b.text("Full Publications");
+            var c = $("#click-selected-pub");
+            var d = $("#click-full-pub");
+            c.style.display = "block";
+            d.style.display = "none";
+            publicationByTopicSpecificInner($("#main-pub-container .subtitle-aux a:first"));
+            return true;
+        }
+
+        function publicationByTopicSpecific(a) {
+            publicationByTopicInner();
+            publicationByTopicSpecificInner(a);
+
+            var hash = a.hash;
+            $(hash).prop('id', hash.substr(1) + '-noscroll');
+            window.location.hash = hash;
+            $(hash + '-noscroll').prop('id', hash.substr(1));
+
+            if (!$(hash).isInViewport()) {
+                $('html, body').animate({
+                    scrollTop: $(hash).offset().top
+                }, 1000, function () {
+                });
+            }
+
+            return false;
+        }
+
+        $(function () {
+            getRealSize = function (bgImg) {
+                var img = new Image();
+                img.src = bgImg.attr("src");
+                var width = img.width,
+                    height = img.height;
+                return {
+                    width: width,
+                    height: height
+                }
+            };
+
+            getRealWindowSize = function () {
+                var winWidth = null,
+                    winHeight = null;
+                if (window.innerWidth) winWidth = window.innerWidth;
+                else if ((document.body) && (document.body.clientWidth)) winWidth = document.body.clientWidth;
+                if (window.innerHeight) winHeight = window.innerHeight;
+                else if ((document.body) && (document.body.clientHeight)) winHeight = document.body.clientHeight;
+                if (document.documentElement && document.documentElement.clientHeight && document.documentElement.clientWidth) {
+                    winHeight = document.documentElement.clientHeight;
+                    winWidth = document.documentElement.clientWidth
+                }
+                return {
+                    width: winWidth,
+                    height: winHeight
+                }
+            };
+
+            fullBg = function () {
+                var bgImg = $("#background");
+                var mainContainer = $("#main");
+                var firstFire = null;
+
+                function resizeImg() {
+                    var realSize = getRealSize(bgImg);
+                    var imgWidth = realSize.width;
+                    var imgHeight = realSize.height;
+
+                    if (imgWidth == 0 || imgHeight == 0) {
+                        setTimeout(function () {
+                            resizeImg();
+                        }, 200);
+                    }
+
+                    // console.log(realSize);
+                    var realWinSize = getRealWindowSize();
+                    var winWidth = realWinSize.width;
+                    var winHeight = realWinSize.height;
+                    var widthRatio = winWidth / imgWidth;
+                    var heightRatio = winHeight / imgHeight;
+                    // console.log(realWinSize);
+                    if (widthRatio > heightRatio) {
+                        bgImg.width(imgWidth * widthRatio + 'px').height(imgHeight * widthRatio + 'px').css({
+                            'top':
+                                -(imgHeight * widthRatio - winHeight) / 10 * 5 + 'px', 'left': '0'
+                        })
+                    } else {
+                        bgImg.width(imgWidth * heightRatio + 'px').height(imgHeight * heightRatio + 'px').css({
+                            'left':
+                                -(imgWidth * heightRatio - winWidth) / 10 * 3 + 'px', 'top': '0'
+                        })
+                    }
+                    // mainContainer.css({
+                    //     width: winWidth,
+                    //     height: winHeight
+                    // });
+                }
+
+                resizeImg();
+                window.onresize = function () {
+                    if (firstFire === null) {
+                        firstFire = setTimeout(function () {
+                            resizeImg();
+                            firstFire = null
+                        }, 100)
+                    }
+                }
+            };
+
+            targetColor = $("#main-content-container .col-info .name").css("color");
+            animatedLink = function (speed) {
+                $("#main-content-container .col-link li").hover(function () {
+                    $(this).find('.icon').animate({
+                        color: targetColor,
+                        borderColor: targetColor
+                    }, speed);
+                    $(this).find('.caption').animate({
+                        color: targetColor
+                    })
+                }, function () {
+                    $(this).find('.icon').animate({
+                        borderColor: '#cccccc',
+                        color: '#cccccc'
+                    }, speed);
+                    $(this).find('.caption').animate({
+                        color: '#cccccc'
+                    })
+                })
+            };
+
+            // fullBg();
+            // animatedLink(400);
+
+            allPublications = $("#main-pub-card-container .pub-card");
+            allTopicsLink = $("#main-pub-container .subtitle-aux a");
+            allTopics = [];
+            for (var topicId = 0; topicId < allTopicsLink.length; topicId++) {
+                allTopics.push({ name: $(allTopicsLink[topicId]).data("topic"), title: $(allTopicsLink[topicId]).html() });
+            }
+
+            $("#publication-by-date").click();
+            $("#main-pub-card-container").removeClass("hide");
+        });
+        /* if my "reload" var isn't set locally.. getItem will be false */
+        if (!localStorage.getItem("reload")) {
+            /* set reload to true and then reload the page */
+            localStorage.setItem("reload", "true");
+            location.reload();
+        }
+        /* after reloading remove "reload" from localStorage */
+        else {
+            localStorage.removeItem("reload");
+            // localStorage.clear(); // or clear it, instead
+        }
+
+        
+    </script>
+
+    <script>
+    async function updateGitHubStats() {
+        try {
+            var response = await fetch('https://api.github.com/repos/TencentARC/DiTCtrl');
+            var data = await response.json();
+            var starsElement = document.getElementById('github-stars');
+            if (starsElement) {
+                starsElement.textContent = data.stargazers_count;
+            }
+        } catch (error) {
+            console.error('Error fetching GitHub stats:', error);
+        }
+    }
+    document.addEventListener('DOMContentLoaded', updateGitHubStats);
+    setInterval(updateGitHubStats, 3600000);
+
+    </script>
+
+
+
+
+
+</body></html>
