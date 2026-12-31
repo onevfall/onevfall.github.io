@@ -429,7 +429,8 @@ nav {
 }
 
 .pub-card .figure img.paper-teaser {
-    height: 150px;
+    height: auto;
+    max-height: 240px;
     object-fit: contain;
     background: #fff;
 }
